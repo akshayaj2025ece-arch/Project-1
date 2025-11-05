@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtSpace – Online Art Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center">
+
+  <!-- 🌟 Gallery Page -->
+  <section id="galleryPage" class="w-full flex flex-col items-center">
+    <header class="text-center py-8">
+      <h1 class="text-4xl font-bold text-indigo-700">🎨 ArtSpace Gallery</h1>
+      <p class="text-gray-600 mt-2">Explore and interact with amazing artworks!</p>
+    </header>
+
+    <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 p-6 w-full max-w-6xl">
+
+      <!-- Artwork 1 -->
+      <div onclick="showArtwork('Vibrant Thoughts','A. Mehta','C:\Users\HP\Downloads\Prisoner of the Mind.jpg')" class="group bg-white p-4 rounded-2xl shadow-md hover:shadow-xl transition duration-300 cursor-pointer">
+        <figure>
+          <img src="C:\Users\HP\Downloads\Prisoner of the Mind.jpg" alt="Abstract Painting" class="rounded-lg w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+          <figcaption class="text-center text-lg font-semibold text-gray-700 mt-3">"Vibrant Thoughts" by A. Mehta</figcaption>
+        </figure>
+      </div>
+
+      <!-- Artwork 2 -->
+      <div onclick="showArtwork('Forest Whisper','R. Das','D:\HTML\The Silent Path.jpg')" class="group bg-white p-4 rounded-2xl shadow-md hover:shadow-xl transition duration-300 cursor-pointer">
+        <figure>
+          <img src="D:\HTML\The Silent Path.jpg" alt="Nature Artwork" class="rounded-lg w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+          <figcaption class="text-center text-lg font-semibold text-gray-700 mt-3">"Forest Whisper" by R. Das</figcaption>
+        </figure>
+      </div>
+
+      <!-- Artwork 3 -->
+      <div onclick="showArtwork('Silent Emotions','L. Verma','https://images.unsplash.com/photo-1500048993953-d23a436266cf?auto=format&fit=crop&w=600&q=80')" class="group bg-white p-4 rounded-2xl shadow-md hover:shadow-xl transition duration-300 cursor-pointer">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1500048993953-d23a436266cf?auto=format&fit=crop&w=600&q=80" alt="Portrait Artwork" class="rounded-lg w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+          <figcaption class="text-center text-lg font-semibold text-gray-700 mt-3">"Silent Emotions" by L. Verma</figcaption>
+        </figure>
+      </div>
+
+    </main>
+
+    <footer class="py-6 text-center text-gray-600">
+      © 2025 ArtSpace. All rights reserved.
+    </footer>
+  </section>
+
+  <!-- 🖌 Artwork Detail Page -->
+  <section id="detailPage" class="hidden w-full flex flex-col items-center">
+    <header class="w-full text-center py-6 bg-indigo-600 text-white">
+      <h1 class="text-3xl font-semibold">🎨 ArtSpace</h1>
+    </header>
+
+    <main class="flex flex-col items-center mt-8 p-6 bg-white rounded-2xl shadow-md w-11/12 max-w-3xl">
+      <img id="artImg" src="" alt="Artwork" class="rounded-lg w-full h-80 object-cover shadow-md">
+      <h2 id="artTitle" class="text-2xl font-bold text-gray-800 mt-4"></h2>
+      <p id="artArtist" class="text-gray-600 mb-4"></p>
+
+      <div class="flex justify-between items-center w-full mt-3">
+        <button id="likeBtn" class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600 transition">❤ Like</button>
+        <span id="likeCount" class="text-gray-700">0 Likes</span>
+      </div>
+
+      <form id="commentForm" class="mt-4 w-full">
+        <input id="commentInput" type="text" placeholder="Add a comment..." class="border w-full rounded-lg p-2 mb-2 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+        <button type="submit" class="bg-indigo-500 text-white rounded-lg py-2 w-full hover:bg-indigo-600">Post Comment</button>
+      </form>
+
+      <div id="comments" class="mt-4 text-gray-700 w-full"></div>
+
+      <button onclick="goBack()" class="mt-6 bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 transition">⬅ Back to Gallery</button>
+    </main>
+
+    <footer class="py-6 text-center text-gray-600">
+      © 2025 ArtSpace. All rights reserved.
+    </footer>
+  </section>
+
+  <!-- ⚙ JavaScript -->
+  <script>
+    let likes = 0;
+
+    // Show detail page
+    function showArtwork(title, artist, img) {
+      document.getElementById("galleryPage").classList.add("hidden");
+      document.getElementById("detailPage").classList.remove("hidden");
+      document.getElementById("artTitle").textContent = "${title}";
+      document.getElementById("artArtist").textContent = By ${artist};
+      document.getElementById("artImg").src = img;
+      document.getElementById("comments").innerHTML = "";
+      likes = 0;
+      document.getElementById("likeCount").textContent = "0 Likes";
+    }
+
+    // Back to gallery
+    function goBack() {
+      document.getElementById("detailPage").classList.add("hidden");
+      document.getElementById("galleryPage").classList.remove("hidden");
+    }
+
+    // Like button
+    document.getElementById("likeBtn").addEventListener("click", () => {
+      likes++;
+      document.getElementById("likeCount").textContent = ${likes} Likes;
+    });
+
+    // Comment form
+    document.getElementById("commentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("commentInput");
+      const commentsDiv = document.getElementById("comments");
+      if (input.value.trim() !== "") {
+        const p = document.createElement("p");
+        p.textContent = 💬 ${input.value};
+        commentsDiv.appendChild(p);
+        input.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
